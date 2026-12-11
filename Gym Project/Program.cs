@@ -1,6 +1,8 @@
 using Gym_Project.Contexts;
 using Gym_Project.Reposotries.Classes;
 using Gym_Project.Reposotries.Interfaces;
+using Gym_Project.Services.Classes;
+using Gym_Project.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gym_Project
@@ -18,9 +20,17 @@ namespace Gym_Project
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+            // Add Service IMemberReposotory 
+
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IMemberRepository,MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+
             // Add Service IplanReposotory 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
-            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
+
+
 
 
 

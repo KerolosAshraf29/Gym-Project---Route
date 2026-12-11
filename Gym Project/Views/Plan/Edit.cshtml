@@ -25,6 +25,8 @@
                 <div class="input-group-r">
                     <input asp-for="Price" type="number" step="0.01" min="0.01" class="input-r" />
                     <span class="addon">EGP</span>
+                    <span asp-validation-for="Price" class="text text-danger"></span>
+
                 </div>
             </div>
             <div class="field">
@@ -32,6 +34,8 @@
                 <div class="input-group-r">
                     <input asp-for="DurationDays" type="number" min="1" max="365" class="input-r" />
                     <span class="addon">days</span>
+                    <span asp-validation-for="DurationDays" class="text text-danger"></span>
+
                 </div>
             </div>
             <div class="field full">
@@ -47,3 +51,8 @@
         <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
     </div>
 </form>
+@section scripts
+{
+    <partial name="_ValidationScriptsPartial"/>
+}
+

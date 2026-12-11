@@ -61,7 +61,7 @@ namespace Gym_Project.Contexts.Migrations
                     b.Property<string>("Photo")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("UodatedAt")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.ComplexProperty<Dictionary<string, object>>("Address", "Gym_Project.Entities.Member.Address#Address", b1 =>
@@ -121,7 +121,7 @@ namespace Gym_Project.Contexts.Migrations
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("UodatedAt")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("ID");
@@ -163,7 +163,7 @@ namespace Gym_Project.Contexts.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<DateTime>("UodatedAt")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("ID");
@@ -203,7 +203,7 @@ namespace Gym_Project.Contexts.Migrations
                     b.Property<int>("TrainerId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("UodatedAt")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("ID");
@@ -256,7 +256,7 @@ namespace Gym_Project.Contexts.Migrations
                     b.Property<int>("Specailty")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("UodatedAt")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.ComplexProperty<Dictionary<string, object>>("Address", "Gym_Project.Entities.Trainer.Address#Address", b1 =>

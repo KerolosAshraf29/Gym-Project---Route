@@ -34,9 +34,9 @@
                 <div class="nav-group">
                     <div class="nav-label">People</div>
                     <!-- BACKEND: Member / Index  -->
-                    <a class="nav-link-r" href="#"><i class="bi bi-people"></i> Members</a>
+                    <a class="nav-link-r" asp-controller="Member" asp-action="Index"><i class="bi bi-people"></i> Members</a>
                     <!-- BACKEND: Trainer / Index  -->
-                    <a class="nav-link-r" href="#"><i class="bi bi-person-badge"></i> Trainers</a>
+                    <a class="nav-link-r" asp-controller="Member" asp-action="Index"><i class="bi bi-person-badge"></i> Trainers</a>
                 </div>
                 <div class="nav-group">
                     <div class="nav-label">Gym</div>
@@ -81,6 +81,7 @@
 
    
     <!-- BACKEND: site.js  -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/js/site.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

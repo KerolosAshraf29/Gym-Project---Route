@@ -9,7 +9,7 @@ namespace Gym_Project.ViewModel.Plan
         public string Description { get; set; }
         [Display(Name = "Price (EGP)")]
         public decimal Price { get; set; }
-        [Range (1,365)]
+        [Range (1,365, ErrorMessage ="Duration Must Between 1-365 days")]
         public int DurationDays { get; set; }
     }
 }
