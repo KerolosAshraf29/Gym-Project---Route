@@ -4,43 +4,54 @@ using Gym_Project.Reposotries.Interfaces;
 using Gym_Project.Services.Classes;
 using Gym_Project.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Gym_Project.Profiles;
 
 namespace Gym_Project
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
             // Navigate ConnectionString -> AppSetting.Dev.Json
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
-            // Add Service IMemberReposotory 
 
+            // Add Service IMemberRepository
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
-            builder.Services.AddScoped<IMemberRepository,MemberRepository>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
 
-            // Add Service IplanReposotory 
+            // Add Service IPlanRepository
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IPlanService, PlanService>();
-
-
-
+            builder.Services.AddAutoMapper(o =>
+            {
+                o.AddProfile(new MappingProfile());
+            }); 
 
 
             var app = builder.Build();
+
+            #region Data Seeding
+            using var scope = app.Services.CreateScope();
+            var services = scope.ServiceProvider;
+            var dbContext = services.GetRequiredService<GymDbContext>();
+
+            await dbContext.Database.MigrateAsync();
+            await GymDbContextDataSeed.SeedAsync(dbContext);
+            #endregion
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
 
@@ -55,7 +66,7 @@ namespace Gym_Project
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
-            app.Run();
+            await app.RunAsync();
         }
     }
 }
