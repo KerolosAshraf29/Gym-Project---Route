@@ -27,10 +27,12 @@ namespace Gym_Project
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
 
             // Add Service IPlanRepository
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
             builder.Services.AddAutoMapper(o =>
             {
                 o.AddProfile(new MappingProfile());
