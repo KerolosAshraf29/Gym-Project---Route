@@ -1,7 +1,10 @@
 ﻿using AutoMapper;
 using Gym_Project.Entities;
 using Gym_Project.ViewModel.Member;
+using Gym_Project.ViewModel.Memberships;
+using Gym_Project.ViewModel.Session;
 using Gym_Project.ViewModel.Trainer;
+using GymManagement.ViewModels.Memberships;
 
 namespace Gym_Project.Profiles
 {
@@ -83,7 +86,43 @@ namespace Gym_Project.Profiles
                 .ForPath(dest => dest.Address.BuildingNumber, opt => opt.MapFrom(src => src.BuildingNumber))
                 .ForPath(dest => dest.Address.Street, opt => opt.MapFrom(src => src.Street))
                 .ForPath(dest => dest.Address.Country, opt => opt.MapFrom(src => src.City));
+
+
+
+
             #endregion
+
+            #region Session Mappings
+            CreateMap<Trainer, TrainerSelectViewModel>()
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ID));
+
+            CreateMap<Session, SessionViewModel>()
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ID))
+                .ForMember(dest => dest.TrainerName, opt => opt.MapFrom(src => src.Trainer != null ? src.Trainer.Name : string.Empty));
+
+            CreateMap<CreateSessionViewModel, Session>();
+
+            CreateMap<Session, UpdateSessionViewModel>();
+
+            CreateMap<UpdateSessionViewModel, Session>()
+                .ForMember(dest => dest.ID, opt => opt.Ignore());
+            #endregion
+
+            #region Membership Mappings
+            CreateMap<Member, MemberSelectListViewModel>()
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ID));
+
+            CreateMap<Plan, PlanSelectListViewModel>()
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ID));
+
+            CreateMap<Membership, MembershipViewModel>()
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ID))
+                .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member != null ? src.Member.Name : string.Empty))
+                .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan != null ? src.Plan.Name : string.Empty));
+
+            CreateMap<CreateMemberShipViewModel, Membership>();
+            #endregion
+
         }
     }
 }
