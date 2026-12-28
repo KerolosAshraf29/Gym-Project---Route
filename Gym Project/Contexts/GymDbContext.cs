@@ -1,26 +1,29 @@
 ﻿using Gym_Project.Entities;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using System.Reflection;
 
 namespace Gym_Project.Contexts
 {
-    public class GymDbContext : DbContext
+    public class GymDbContext : IdentityDbContext<ApplicationUser>
     {
         public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
-            
-        }
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
 
-        #region DbSets
-        public DbSet<Member> Members { get; set; }
-        public DbSet<Trainer> Trainers { get; set; }
-        public DbSet<Session> Sessions { get; set; }
-        public DbSet<Plan> plans { get; set; }
-        public DbSet<Membership> Memberships { get; set; }
-        #endregion
+        public DbSet<Member> Members => Set<Member>();
+        public DbSet<Trainer> Trainers => Set<Trainer>();
+        public DbSet<Plan> plans => Set<Plan>();
+        public DbSet<Session> Sessions => Set<Session>();
+        public DbSet<Membership> Memberships => Set<Membership>();
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(GymDbContext).Assembly);
+
+            modelBuilder.Entity<Plan>()
+                .Property(p => p.Price)
+                .HasColumnType("decimal(18,2)");
+        }
     }
 }
